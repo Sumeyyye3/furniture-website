@@ -1,0 +1,15 @@
+body
+{
+    background-color: rgb(221, 110, 70);
+    font-family: Tahoma; ;
+    font-weight: bold;
+    
+} 
+form
+{
+    border: 5px red solid;
+    max-width: 700px;      /* sağ–sol boşlukları oluşturur */
+    margin: 100px auto;   /* ortalar + üst-alt boşluk */
+    padding: 0 20px;      /* küçük ekran güvenliği */
+    text-align: center; 
+}

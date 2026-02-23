@@ -1,0 +1,144 @@
+.arka_planimiz
+{
+   height: 80vh;   /*yüksekliği yüzde 80 yapar*/
+    
+    background-image: url("https://www.divanev.com.tr/en/site/uploads/helis-living-room_19.jpg");
+    background-size: cover;                 /*görsel alanı tamamen kaplasın diye*/
+
+    background-position: center 30%; /*resim alanı tamamen kaplasın diye*/
+    background-repeat: no-repeat;
+
+    display: flex; /*elemanlar ortalansın*/
+    align-items: center;/*içerikleri dikey eksende ortalar*/
+    justify-content: center;  /*içerikleri yatay eksende ortalar*/
+}
+body
+{
+    background-color: rgb(221, 110, 70);
+    font-family: Tahoma; ;
+    font-weight: bold;
+} 
+
+h1
+{
+    text-align: center;
+    color : rgb(8, 38, 113);
+}
+
+.sabitleme_kismi
+{
+    display: flex;                   /*dizi içindeki elemanları yan yana diziyor*/
+    justify-content: flex-end;       /*flexteki elemanları sağa doğru yaslar*/
+    gap: 0px;                        /*elemanlar arasın px kadar boşluk koyar*/
+    padding: 5px 10px;              /*üst ve alt boşlukların px ini ayarladı*/
+    position: fixed;                 /*Elemanı ekrana sabitleme amacıyla kullandık*/
+    top: 2px;                          /*üstten mesafe*/
+    right: 0;                        /*sağdan mesafe*/
+}
+#urunler_kismi
+{
+    text-decoration: none;            /*bir dekoratif koyma - normalde otomatik olarak alt çizgi dekoratifini koyar*/
+    padding: 2px 4px;                /*iç boşluk üst ve alttaki boşluğu ifade eder*/
+    background-color: white;
+    border : 2px rgb(214, 114, 51) solid;
+    color : rgb(47, 43, 44);
+    font-size: 14px;
+}
+#hakkimizda_kismi
+{
+    text-decoration: none;
+    padding: 2px 4px;
+    background-color: white;
+    border : 2px rgb(214, 114, 51) solid;
+    color : rgb(47, 43, 44);
+    font-size: 14px;
+}
+#iletisim_kismi
+{
+    text-decoration: none;
+    padding: 2px 4px;
+    background-color: white;
+    border : 2px rgb(214, 114, 51) solid;
+    color : rgb(47, 43, 44);
+    font-size: 14px;
+    display: inline-block;
+}
+#giris_kismi
+{
+    text-decoration: none;
+    padding: 2px 4px;
+    background-color: white;
+    border : 2px rgb(214, 114, 51) solid;
+    color : rgb(47, 43, 44);
+    font-size: 14px;
+    display: inline-block;
+}
+
+strong
+{
+    line-height: 150%;
+}
+.info
+{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    font-style: italic;
+    font-weight: bold;
+}
+.Biz_kimiz {
+  max-width: 650px;      /* sağ–sol boşlukları oluşturur */
+  margin: 100px auto;   /* ortalar + üst-alt boşluk */
+  padding: 0 20px;      /* küçük ekran güvenliği */
+  text-align: center;   /* görseldeki gibi ortalı */
+  font-family: "Segoe UI", sans-serif;
+}
+
+.Biz_kimiz h2 {
+  font-size: 20px;
+  margin-bottom: 40px;
+  color: #111;
+}
+
+.Biz_kimiz h2 span {
+  color: #c46a1a;       /* turuncu vurgu */
+}
+
+.Biz_kimiz p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #555;
+  margin-bottom: 28px;
+}
+
+/* İLETİŞİM + YORUM ALANINI YAN YANA GETİRİR */
+.iletisim_yorum_container {
+    display: flex;              /* yan yana dizer */
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;                  /* aralarındaki boşluk */
+    max-width: 900px;
+    margin: 80px auto;          /* sayfa ortası */
+}
+
+/* sol taraf – iletişim */
+#iletisim {
+    width: 45%;
+}
+
+/* sağ taraf – yorum */
+.yorum_kismi {
+    width: 45%;
+}
+
+/* textarea taşmasın diye */
+.yorum_kismi textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+
+
+
