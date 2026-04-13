@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobilyanın Kalbi — Önizleme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --cream: #F5F0E8;
+        --cream-dk: #EDE7D9;
+        --sand: #D6C9AA;
+        --walnut: #7A5C3E;
+        --walnut-dk: #4A3525;
+        --ebony: #1A1208;
+        --gold: #C9A84C;
+        --gold-lt: #E8CF86;
+        --white: #FEFCF8;
+        --gray-lt: #9E9688;
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-body: 'DM Sans', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: var(--font-body);
+        background: var(--cream);
+        color: var(--ebony);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; width: 100%; }
+      .navbar {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 1.2rem 4rem;
+        background: rgba(245,240,232,0.82);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(214,201,170,0.8);
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        letter-spacing: 0.02em;
+      }
+      .nav-logo span, .accent { color: var(--gold); }
+      .nav-links { display: flex; gap: 2rem; list-style: none; }
+      .nav-links a {
+        font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--walnut-dk);
+      }
+      .nav-cta {
+        padding: 0.7rem 1.2rem; background: var(--ebony); color: var(--cream);
+        font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      }
+      .hero {
+        min-height: calc(100vh - 76px);
+        display: grid; grid-template-columns: 1.1fr 0.9fr;
+        position: relative; overflow: hidden;
+      }
+      .hero-left {
+        padding: 7rem 4rem 4rem 6rem;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .eyebrow {
+        color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase;
+        font-size: 0.72rem; margin-bottom: 1.2rem;
+      }
+      h1, h2, h3 { font-family: var(--font-display); font-weight: 300; line-height: 1.05; }
+      h1 { font-size: clamp(3.5rem, 7vw, 6.4rem); max-width: 9ch; }
+      h2 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
+      p.lead { max-width: 44rem; margin: 1.5rem 0 2rem; color: var(--gray-lt); font-size: 1.03rem; }
+      .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 1rem 1.6rem; border: 1px solid transparent;
+        letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.76rem;
+      }
+      .btn.primary { background: var(--ebony); color: var(--cream); }
+      .btn.secondary { border-color: var(--sand); color: var(--walnut-dk); }
+      .hero-stats {
+        display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 3rem;
+      }
+      .stat strong { display: block; font-family: var(--font-display); font-size: 2.2rem; color: var(--ebony); }
+      .stat span { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-lt); }
+      .hero-right { position: relative; min-height: 60vh; }
+      .hero-photo {
+        position: absolute; inset: 0 0 0 8%;
+        background: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1400&q=85') center/cover;
+        clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+      }
+      .hero-badge {
+        position: absolute; bottom: 2rem; left: 2rem;
+        background: rgba(26,18,8,0.8); color: var(--cream);
+        padding: 1rem 1.2rem; backdrop-filter: blur(10px);
+      }
+      .marquee {
+        background: var(--ebony); color: var(--cream);
+        overflow: hidden; padding: 1rem 0; white-space: nowrap;
+      }
+      .marquee-track { display: inline-flex; gap: 2rem; animation: slide 24s linear infinite; }
+      .marquee-item { display: inline-flex; align-items: center; gap: 0.9rem; text-transform: uppercase; letter-spacing: 0.25em; font-size: 0.7rem; }
+      .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+      section { padding: 7rem 6rem; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+      .about-images { position: relative; min-height: 540px; }
+      .about-main { position: absolute; inset: 0 auto auto 0; width: 70%; height: 78%; object-fit: cover; }
+      .about-accent { position: absolute; right: 0; bottom: 0; width: 52%; height: 52%; object-fit: cover; border: 8px solid var(--cream); }
+      .badge {
+        position: absolute; left: 53%; top: 50%; transform: translate(-50%, -50%);
+        width: 132px; height: 132px; border-radius: 50%; background: var(--ebony); color: var(--cream);
+        display: grid; place-items: center; font-family: var(--font-display); font-size: 2.4rem;
+      }
+      .badge small { display: block; font-family: var(--font-body); font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: -0.6rem; }
+      .text p { color: var(--gray-lt); margin: 1rem 0; }
+      .values { margin-top: 1.8rem; display: grid; gap: 1rem; }
+      .value { display: flex; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(214,201,170,0.8); }
+      .value span { font-size: 1.4rem; }
+      .value h4 { font-size: 0.92rem; font-weight: 500; }
+      .value p { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--gray-lt); }
+      .products { background: var(--white); }
+      .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2rem; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+      .card {
+        background: var(--cream);
+        overflow: hidden;
+        box-shadow: 0 16px 30px rgba(26,18,8,0.06);
+      }
+      .card img { aspect-ratio: 3 / 4; object-fit: cover; }
+      .card-body { padding: 1.1rem 1.2rem 1.3rem; }
+      .card-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-lt); }
+      .card-title { margin: 0.35rem 0 0.2rem; font-family: var(--font-display); font-size: 1.45rem; }
+      .card-price { color: var(--walnut); font-weight: 500; }
+      .banner {
+        background: linear-gradient(135deg, #22170c 0%, #120c05 100%);
+        color: var(--cream);
+        display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem; align-items: center;
+      }
+      .banner p { color: rgba(245,240,232,0.66); margin: 1rem 0 2rem; max-width: 40rem; }
+      .banner img { aspect-ratio: 4 / 3; object-fit: cover; }
+      .contact { background: var(--cream-dk); }
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.4rem; margin-top: 2rem; }
+      .contact-box {
+        background: rgba(254,252,248,0.75);
+        padding: 1.4rem;
+        min-height: 170px;
+        border: 1px solid rgba(214,201,170,0.8);
+      }
+      .contact-box h4 { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+      footer { padding: 2rem 6rem 3rem; background: var(--ebony); color: var(--cream); }
+      .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+      .footer-grid p, .footer-grid a { color: rgba(245,240,232,0.64); }
+      .footer-grid h4 { color: var(--gold); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1rem; }
+      .footer-grid ul { list-style: none; display: grid; gap: 0.65rem; }
+      .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(245,240,232,0.12); padding-top: 1rem; font-size: 0.78rem; color: rgba(245,240,232,0.45); }
+      @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (max-width: 1100px) {
+        .hero, .grid-2, .banner, .footer-grid, .contact-grid, .cards { grid-template-columns: 1fr; }
+        .hero-photo { inset: 0; clip-path: none; }
+        .hero-left, section, footer, .navbar { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .hero-right { min-height: 45vh; }
+        .section-head { align-items: start; flex-direction: column; }
+      }
+      @media (max-width: 700px) {
+        .nav-links { display: none; }
+        h1 { font-size: clamp(3rem, 13vw, 4.6rem); }
+        .hero-stats { gap: 1.5rem; }
+        .about-images { min-height: 420px; }
+        .badge { width: 104px; height: 104px; font-size: 2rem; }
+        .footer-bottom { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-logo">Mobilyanın <span>Kalbi</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">Hikaye</a></li>
+        <li><a href="#products">Koleksiyon</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Hesabım</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">2003'ten bu yana · El işçiliği</div>
+          <h1>Evinize <span class="accent">Ruh</span> Katın</h1>
+          <p class="lead">Zamansız tasarım ve Türk el sanatçılığının buluştuğu noktada, yaşam alanlarını dönüştüren mobilyalar yaratıyoruz. Bu sayfa, kurulumsuz çalışan bir önizlemedir.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#products">Koleksiyonu Keşfet</a>
+            <a class="btn secondary" href="#contact">Tasarım Danışmanlığı</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>22+</strong><span>Yıl Deneyim</span></div>
+            <div class="stat"><strong>4.800+</strong><span>Mutlu Müşteri</span></div>
+            <div class="stat"><strong>350+</strong><span>Ürün Çeşidi</span></div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-photo"></div>
+          <div class="hero-badge"><strong>Yeni Sezon</strong><br><span style="color: var(--gray-lt); font-size: 0.85rem;">Doğal tonlar ve sakin çizgiler</span></div>
+        </div>
+      </section>
+
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="marquee-item"><span class="dot"></span>Ücretsiz Kargo</span>
+          <span class="marquee-item"><span class="dot"></span>El Yapımı</span>
+          <span class="marquee-item"><span class="dot"></span>Sürdürülebilir Malzeme</span>
+          <span class="marquee-item"><span class="dot"></span>30 Gün İade</span>
+          <span class="marquee-item"><span class="dot"></span>Ücretsiz Montaj</span>
+          <span class="marquee-item"><span class="dot"></span>Özel Tasarım</span>
+          <span class="marquee-item"><span class="dot"></span>5 Yıl Garanti</span>
+          <span class="marquee-item"><span class="dot"></span>Türk Ustalığı</span>
+          <span class="marquee-item"><span class="dot"></span>Ücretsiz Kargo</span>
+          <span class="marquee-item"><span class="dot"></span>El Yapımı</span>
+          <span class="marquee-item"><span class="dot"></span>Sürdürülebilir Malzeme</span>
+          <span class="marquee-item"><span class="dot"></span>30 Gün İade</span>
+          <span class="marquee-item"><span class="dot"></span>Ücretsiz Montaj</span>
+        </div>
+      </div>
+
+      <section id="about">
+        <div class="grid-2">
+          <div class="about-images">
+            <img class="about-main" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80" alt="Atölye" />
+            <img class="about-accent" src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=700&q=80" alt="Detay" />
+            <div class="badge">22<small>Yıl</small></div>
+          </div>
+          <div class="text">
+            <div class="eyebrow">Hikayemiz</div>
+            <h2>Her Parça Bir <span class="accent">Hikaye</span> Taşır</h2>
+            <p>2003 yılında küçük bir atölyede başlayan yolculuğumuz, bugün Türkiye'nin dört bir yanındaki evlere ulaşan bir tasarım markasına dönüştü. Her parça, uzun ömürlü kullanım ve sıcak bir ev hissi için üretilir.</p>
+            <p>İyi bir mobilya sadece boşluğu doldurmaz; yaşadığınız alanın karakterini kurar. Biz de tam bunu hedefliyoruz.</p>
+            <div class="values">
+              <div class="value"><span>🌿</span><div><h4>Sürdürülebilir Malzeme</h4><p>FSC sertifikalı ağaçlar ve doğal tekstiller.</p></div></div>
+              <div class="value"><span>✋</span><div><h4>El İşçiliği</h4><p>Her parça deneyimli ustalar tarafından özenle üretilir.</p></div></div>
+              <div class="value"><span>♾️</span><div><h4>Ömür Boyu Güven</h4><p>Kalitemize olan güvenimizin simgesi.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="products" id="products">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Öne Çıkanlar</div>
+            <h2>Seçkin <span class="accent">Koleksiyon</span></h2>
+          </div>
+          <a class="btn secondary" href="#contact">Tümünü Gör</a>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Venedik Koltuk" />
+            <div class="card-body"><div class="card-cat">Oturma Odası</div><div class="card-title">Venedik Koltuk</div><div class="card-price">₺18.500</div></div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=80" alt="Milano Yemek Masası" />
+            <div class="card-body"><div class="card-cat">Yemek Odası</div><div class="card-title">Milano Yemek Masası</div><div class="card-price">₺24.900</div></div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&q=80" alt="Zen Çalışma Masası" />
+            <div class="card-body"><div class="card-cat">Çalışma Odası</div><div class="card-title">Zen Çalışma Masası</div><div class="card-price">₺12.400</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="banner">
+        <div>
+          <div class="eyebrow" style="color: var(--gold-lt);">2025 Koleksiyonu</div>
+          <h2>Doğadan <span class="accent">İlham</span> Alan Tasarımlar</h2>
+          <p>Ormanların sakinliğini, doğal malzemenin sıcaklığını ve uzun ömürlü kullanım hissini bir araya getiriyoruz. Bu önizlemede marka dilini, renklerini ve kompozisyonunu görüyorsun.</p>
+          <a class="btn primary" href="#contact">Teklif Al</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1000&q=80" alt="Koleksiyon" />
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">İletişim</div>
+            <h2>Birlikte <span class="accent">Konuşalım</span></h2>
+          </div>
+          <p style="max-width: 40rem; color: var(--gray-lt);">Bu sayfa kurulumsuz önizleme amaçlı hazırlandı. İstersen bir sonraki adımda bunu gerçek React projesine de bağlarız.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box"><h4>Adres</h4><p>Bağcılar Mobilyacılar Sitesi, D-100 Üzeri No:42<br>İstanbul, Türkiye</p></div>
+          <div class="contact-box"><h4>Telefon</h4><p>+90 (212) 555 0 184<br><br>E-posta: info@mobilyaninkalbi.com.tr</p></div>
+          <div class="contact-box"><h4>Çalışma Saatleri</h4><p>Pzt–Cmt: 09:00–19:00<br>Pazar: 10:00–17:00</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 0.8rem;">Mobilyanın <span class="accent">Kalbi</span></h3>
+          <p>Zamansız tasarım, el işçiliği ve sürdürülebilir yaşam anlayışıyla evinize ruh katıyoruz.</p>
+        </div>
+        <div>
+          <h4>Keşfet</h4>
+          <ul>
+            <li><a href="#products">Oturma Odası</a></li>
+            <li><a href="#products">Yatak Odası</a></li>
+            <li><a href="#products">Yemek Odası</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kurumsal</h4>
+          <ul>
+            <li><a href="#about">Hakkımızda</a></li>
+            <li><a href="#contact">İletişim</a></li>
+            <li><a href="#">KVKK</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Mobilyanın Kalbi. Önizleme sürümü.</span>
+        <span>Kurulumsuz gösterim için tek dosyalık HTML</span>
+      </div>
+    </footer>
+  </body>
+</html>
